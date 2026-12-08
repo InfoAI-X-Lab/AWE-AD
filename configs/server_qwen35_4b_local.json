@@ -1,0 +1,45 @@
+{
+  "project_name": "qwen35_mmad_inspector",
+  "api": {
+    "provider": "local",
+    "model": "Qwen3.5-4B",
+    "model_family": "qwen",
+    "scale": "4B",
+    "model_path": "models/Qwen3.5-4B",
+    "quantization": "bf16",
+    "device_map": "auto",
+    "trust_remote_code": true,
+    "enable_thinking": false
+  },
+  "generation": {
+    "temperature": 0.0,
+    "observation_max_tokens": 1200,
+    "memory_max_tokens": 2200,
+    "check_max_tokens": 1200,
+    "answer_max_tokens": 900
+  },
+  "data": {
+    "mmad_root": "data/MMAD",
+    "mmad_json": "data/MMAD/mmad.json",
+    "domain_knowledge": "data/MMAD/domain_knowledge.json",
+    "support_mode": "random",
+    "num_shots": 1
+  },
+  "npm": {
+    "normal_samples_per_category": 4,
+    "region_grid": 3,
+    "image_score_aggregation": "topk_mean",
+    "topk_rules": 3
+  },
+  "run": {
+    "output_dir": "outputs/qwen35_4b_c0_c5_balanced360",
+    "datasets": ["DS-MVTec", "VisA", "GoodsAD", "MVTec-LOCO"],
+    "per_dataset_task": 10,
+    "limit_samples": 0,
+    "seed": 42,
+    "grid_sizes": [3],
+    "max_full_side": 1024,
+    "support_max_side": 768,
+    "cleanup_packs": true
+  }
+}

@@ -1,0 +1,15 @@
+name: "qwen35_9b_mmad_fine_grained_inspector"
+method:
+  model_role: "local MLLM as structured visual evidence extractor"
+  final_decision: "programmatic evidence aggregation"
+  crops:
+    - "full image"
+    - "3x3 contact sheet"
+    - "5x5 contact sheet"
+    - "enhanced full image"
+  support: "few-shot normal support images from MMAD templates"
+paths:
+  model_path: "models/Qwen3.5-9B"
+  data_root: "data/MMAD"
+  data_json: "data/MMAD/mmad.json"
+  domain_knowledge: "data/MMAD/domain_knowledge.json"

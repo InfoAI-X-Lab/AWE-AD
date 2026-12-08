@@ -1,0 +1,12 @@
+mmad_root: "data/MMAD"
+mmad_json: "data/MMAD/mmad.json"
+domain_knowledge: "data/MMAD/domain_knowledge.json"
+model_path: "models/Qwen3.5-9B"
+output_dir: "outputs/qwen35_mmad"
+num_shots: 1
+support_mode: "random"
+grid_sizes: [3]
+device: "auto"
+dtype: "bf16"
+max_new_tokens: 1200
+temperature: 0.0
